@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+  <h2>{{ article.title }}</h2>
+  <p class="help">by {{ article.author }} &middot; {{ article.category }} &middot; {{ article.created }} &middot; {{ article.helpful }} helpful vote(s)</p>
+  <p>
+    {% if article.tags %}
+    {% for t in article.tags %}<span class="badge gray">{{ t }}</span> {% endfor %}
+    {% endif %}
+  </p>
+  <p style="white-space: pre-wrap;">{{ article.body }}</p>
+  <div class="btn-row" style="margin-top: 16px;">
+    <form class="inline" method="post" action="{{ url_for('vote', article_id=article.id) }}">
+      <button class="btn" type="submit">This was helpful</button>
+    </form>
+    <a class="btn secondary" href="{{ url_for('index') }}">Back to articles</a>
+    <form class="inline" method="post" action="{{ url_for('delete', article_id=article.id) }}">
+      <button class="btn danger" type="submit" data-confirm="Delete '{{ article.title }}'?">Delete</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
